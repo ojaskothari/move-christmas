@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move Christmas to January 25</title>
+<meta name="description" content="A petition to move Christmas to January 25.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="label">Petition</p>
+  <h1>Move Christmas to January 25</h1>
+
+  <p>Christmas is on December 25. My birthday is close enough to it that the two keep getting merged into one day, with one cake, one set of presents, and a "happy birthday and merry Christmas" that is really just "merry Christmas."</p>
+
+  <p>The fix is simple. Move Christmas one month later, to January 25.</p>
+
+  <h2>Why January 25</h2>
+  <ul>
+    <li>My birthday gets to be its own day again.</li>
+    <li>Holiday shopping is cheaper after the December sales.</li>
+    <li>Nobody has anything else going on in late January.</li>
+    <li>The tree stays up a month longer, which people do anyway.</li>
+  </ul>
+
+  <h2>Sign</h2>
+  <form id="petition" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" required autocomplete="name">
+
+    <label for="email">Email <span class="optional">(optional)</span></label>
+    <input id="email" name="email" type="email" autocomplete="email">
+
+    <label for="comment">Comment <span class="optional">(optional)</span></label>
+    <textarea id="comment" name="comment" rows="3"></textarea>
+
+    <button type="submit">Sign the petition</button>
+    <p id="status" role="status"></p>
+  </form>
+</main>
+
+<footer>
+  <p>Not affiliated with any church, government, or Santa.</p>
+</footer>
+
+<script>
+  var form = document.getElementById('petition');
+  var statusEl = document.getElementById('status');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var button = form.querySelector('button');
+    button.disabled = true;
+    statusEl.textContent = 'Sending...';
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function (res) {
+      if (res.ok) {
+        form.reset();
+        form.querySelectorAll('label, input, textarea, button').forEach(function (el) {
+          el.hidden = true;
+        });
+        statusEl.textContent = 'Thanks for signing.';
+      } else {
+        throw new Error();
+      }
+    }).catch(function () {
+      statusEl.textContent = 'Something went wrong. Please try again.';
+      button.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>

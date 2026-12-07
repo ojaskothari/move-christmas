@@ -1,0 +1,122 @@
+:root {
+  --navy: #0b1f3a;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--navy);
+  font-family: 'Hind', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+main,
+footer {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+main {
+  padding-top: 64px;
+  padding-bottom: 48px;
+}
+
+.label {
+  margin: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+}
+
+h1 {
+  margin: 4px 0 24px;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 40px 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+.optional {
+  font-weight: 400;
+}
+
+input,
+textarea {
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid var(--navy);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--navy);
+  outline-offset: 1px;
+}
+
+button {
+  margin-top: 24px;
+  padding: 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--navy);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+[hidden] {
+  display: none;
+}
+
+footer {
+  padding-top: 16px;
+  padding-bottom: 32px;
+  border-top: 1px solid var(--navy);
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding-top: 40px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+}
