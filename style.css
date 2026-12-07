@@ -9,8 +9,8 @@
 
 body {
   margin: 0;
-  background: var(--white);
-  color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
   font-family: 'Hind', sans-serif;
   font-size: 18px;
   line-height: 1.6;
@@ -71,16 +71,16 @@ input,
 textarea {
   margin-top: 4px;
   padding: 10px;
-  border: 1px solid var(--navy);
+  border: 1px solid var(--white);
   border-radius: 0;
-  background: var(--white);
-  color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
   font: inherit;
 }
 
 input:focus,
 textarea:focus {
-  outline: 2px solid var(--navy);
+  outline: 2px solid var(--white);
   outline-offset: 1px;
 }
 
@@ -89,8 +89,8 @@ button {
   padding: 12px;
   border: 0;
   border-radius: 0;
-  background: var(--navy);
-  color: var(--white);
+  background: var(--white);
+  color: var(--navy);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -107,7 +107,7 @@ button:disabled {
 footer {
   padding-top: 16px;
   padding-bottom: 32px;
-  border-top: 1px solid var(--navy);
+  border-top: 1px solid var(--white);
   font-size: 14px;
 }
 
